@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from .creature import Creature, Flameling, Pyrodon, Aquabub, Torragon
+from .creature import Creature, Sproutling, Bloomelle, Shiftling, Morphagen
 
 
 class CreatureFactory(ABC):
@@ -14,16 +14,16 @@ class CreatureFactory(ABC):
 
 class FlameFactory(CreatureFactory):
     def create_base(self) -> Creature:
-        return Flameling()
+        return Sproutling()
 
     def create_evolves(self) -> Creature:
-        return Pyrodon()
+        return Bloomelle()
 
 
 class AquaFactory(CreatureFactory):
 
     def create_base(self) -> Creature:
-        return Aquabub()
+        return Shiftling()
 
     def create_evolves(self) -> Creature:
-        return Torragon()
+        return Morphagen()

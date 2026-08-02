@@ -1,7 +1,7 @@
 from ex0 import CreatureFactory, FlameFactory, AquaFactory
 
 
-def test_factory(factory: CreatureFactory):
+def test_factory(factory: CreatureFactory) -> None:
     base = factory.create_base()
     evolved = factory.create_evolves()
 
