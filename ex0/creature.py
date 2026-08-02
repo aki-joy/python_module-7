@@ -7,13 +7,12 @@ class Creature(ABC):
         self.creature_type = creature_type
 
     def discribe(self) -> str:
-        return (
-            f"{self.name} is a {self.creature_type} type creature"
-        )
+        return f"{self.name} is a {self.creature_type} type creature"
 
     @abstractmethod
     def attack(self) -> str:
         pass
+
 
 class Flameling(Creature):
     def __init__(self) -> None:

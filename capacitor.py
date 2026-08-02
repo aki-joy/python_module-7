@@ -10,11 +10,11 @@ def flame_factory(factory: CreatureFactory) -> None:
         " base:\n"
         f"{base.discribe()}\n"
         f"{base.attack()}\n"
-        f"{base.heal("itself")}\n"
+        f"{base.heal('itself')}\n"
         " evolved:\n"
         f"{evolve.discribe()}\n"
         f"{evolve.attack()}\n"
-        f"{evolve.heal("itself and others")}\n"
+        f"{evolve.heal('itself and others')}\n"
     )
 
 
@@ -27,16 +27,18 @@ def aqua_factory(factory: CreatureFactory) -> None:
         " base\n"
         f"{base.discribe()}\n"
         f"{base.attack()}\n"
-        f"{base.transform("a sharper form")}\n"
+        f"{base.transform('a sharper form')}\n"
         f"{base.attack()}\n"
         f"{base.revert()}\n"
         " evolved:\n"
         f"{evolve.discribe()}\n"
         f"{evolve.attack()}\n"
-        f"{evolve.transform("a dragonic battle form")}\n"
+        f"{evolve.transform('a dragonic battle form')}\n"
         f"{evolve.attack()}\n"
         f"{evolve.revert()}\n"
     )
+
+
 if __name__ == "__main__":
 
     flame = FlameFactory()

@@ -1,0 +1,19 @@
+from abc import ABC, abstractmethod
+
+
+class HealCapability(ABC):
+
+    @abstractmethod
+    def heal(self, target: str | None = None) -> str:
+        pass
+
+
+class TransformCapability(ABC):
+
+    @abstractmethod
+    def transform(self, form: str) -> str:
+        pass
+
+    @abstractmethod
+    def revert(self) -> str:
+        pass

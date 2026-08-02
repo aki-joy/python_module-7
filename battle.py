@@ -28,6 +28,7 @@ def battle(factory_1: CreatureFactory, factory_2: CreatureFactory) -> None:
         f"{base2.attack()}\n"
     )
 
+
 if __name__ == "__main__":
     flame_factory = FlameFactory()
     aqua_factory = AquaFactory()
@@ -35,4 +36,4 @@ if __name__ == "__main__":
     test_factory(flame_factory)
     test_factory(flame_factory)
 
-    battle(flame_factory,aqua_factory)
+    battle(flame_factory, aqua_factory)

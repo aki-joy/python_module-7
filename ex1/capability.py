@@ -11,7 +11,7 @@ class HealCapability(ABC):
 class TransformCapability(ABC):
 
     @abstractmethod
-    def transform(self, form: str) -> str:
+    def transform(self, form: str | None = None) -> str:
         pass
 
     @abstractmethod
