@@ -1,6 +1,10 @@
 from .creature import Creature
 from .factory import (
-    FlameFactory, AquaFactory, HealingFactory, TransformFactory
+    CreatureFactory,
+    FlameFactory,
+    AquaFactory,
+    HealingFactory,
+    TransformFactory,
 )
 from .capability import HealCapability, TransformCapability
 from .battlestrategy import (
@@ -10,8 +14,11 @@ from .battlestrategy import (
     DefensiveStrategy as Defensive,
 )
 
+from .exception import InvalidStrategyError
+
 __all__ = [
     "Creature",
+    "CreatureFactory",
     "FlameFactory",
     "AquaFactory",
     "HealingFactory",
@@ -22,4 +29,5 @@ __all__ = [
     "Normal",
     "Aggressive",
     "Defensive",
+    "InvalidStrategyError",
 ]

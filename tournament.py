@@ -1,33 +1,56 @@
-from ex2 import Creature
-from ex2 import FlameFactory, AquaFactory, HealingFactory, TransformFactory
-from ex2 import Normal, Aggressive, Defensive
+from ex2 import (
+    CreatureFactory,
+    FlameFactory,
+    AquaFactory,
+    HealingFactory,
+    TransformFactory,
+)
+from ex2 import Battle, Normal, Aggressive, Defensive
 
 
-def make_creatures() -> list[Creature]:
-    flameFactory = FlameFactory()
-    aquaFactory = AquaFactory()
-    healingFactory = HealingFactory()
-    transformFactory = TransformFactory()
+def run_battle(battlesets: list[tuple[CreatureFactory, Battle]]) -> None:
+    for battleset in battlesets:
 
-    factories = [flameFactory, aquaFactory, healingFactory, transformFactory]
-    creatures: dict[str, Creature] = {}
-    for factory in factories:
-        creatures[factory.create_base().__class__.__name__] = (
-            factory.create_base()
-        )
-        creatures[factory.create_evolves().__class__.__name__] = (
-            factory.create_evolves()
-        )
 
-    return creatures
+def multiple_battle(battlesets: list[tuple[CreatureFactory, Battle]]) -> None:
+    random_battlesets: list[tuple[CreatureFactory, Battle]] = []
+    for _ in range(3):
+        random_battlesets.append(random.choice(battlesets))
+
+
+def basic_battle(battlesets: list[tuple[CreatureFactory, Battle]]) -> None:
+    random_battlesets: list[tuple[CreatureFactory, Battle]] = []
+    for _ in range(2):
+        random_battlesets.append(random.choice(battlesets))
+
+
+def error_battle() -> None:
+
+    flamefactory = FlameFactory()
+    healingfactory = HealingFactory()
+
+    defensive = Defensive()
+    aggressive = Aggressive()
+
+    error_battlesets: list[tuple[CreatureFactory, Battle]] = []
+
+    error_battlesets.append(tuple(flamefactory, aggressive))
+    error_battlesets.append(tuple(healingfactory, defensive))
 
 
 if __name__ == "__main__":
-
-    creatures = make_creatures()
+    flamefactory = FlameFactory()
+    aquafactory = AquaFactory()
+    healingfactory = HealingFactory()
+    transformfactory = TransformFactory()
 
     normal = Normal()
     aggressive = Aggressive()
     defensive = Defensive()
 
-    strategeis = [normal, aggressive, defensive]
+    battlesets: list[tuple[CreatureFactory, Battle]] = []
+
+    battlesets.append(tuple(flamefactory, normal))
+    battlesets.append(tuple(aquafactory, normal))
+    battlesets.append(tuple(healingfactory, defensive))
+    battlesets.append(tuple(transformfactory, aggressive))
