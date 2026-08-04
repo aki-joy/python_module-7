@@ -8,7 +8,7 @@ class CreatureFactory(ABC):
         pass
 
     @abstractmethod
-    def create_evolves(self) -> Creature:
+    def create_evolved(self) -> Creature:
         pass
 
 
@@ -16,7 +16,7 @@ class FlameFactory(CreatureFactory):
     def create_base(self) -> Creature:
         return Flameling()
 
-    def create_evolves(self) -> Creature:
+    def create_evolved(self) -> Creature:
         return Pyrodon()
 
 
@@ -25,5 +25,5 @@ class AquaFactory(CreatureFactory):
     def create_base(self) -> Creature:
         return Aquabub()
 
-    def create_evolves(self) -> Creature:
+    def create_evolved(self) -> Creature:
         return Torragon()

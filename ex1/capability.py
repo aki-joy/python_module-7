@@ -4,14 +4,14 @@ from abc import ABC, abstractmethod
 class HealCapability(ABC):
 
     @abstractmethod
-    def heal(self, target: str | None = None) -> str:
+    def heal(self) -> str:
         pass
 
 
 class TransformCapability(ABC):
 
     @abstractmethod
-    def transform(self, form: str | None = None) -> str:
+    def transform(self) -> str:
         pass
 
     @abstractmethod

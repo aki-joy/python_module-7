@@ -1,56 +1,121 @@
+from ex0 import Creature, CreatureFactory, AquaFactory, FlameFactory
+from ex1 import HealingCreatureFactory, TransformCreatureFactory
 from ex2 import (
-    CreatureFactory,
-    FlameFactory,
-    AquaFactory,
-    HealingFactory,
-    TransformFactory,
+    Battle,
+    Normal,
+    Aggressive,
+    Defensive,
+    InvalidStrategyError,
 )
-from ex2 import Battle, Normal, Aggressive, Defensive
+
+Opponent = tuple[CreatureFactory, Battle]
+Fighter = tuple[Creature, Battle]
 
 
-def run_battle(battlesets: list[tuple[CreatureFactory, Battle]]) -> None:
-    for battleset in battlesets:
+def strategy_name(strategy: Battle) -> str:
+
+    return type(strategy).__name__.removesuffix("Strategy")
 
 
-def multiple_battle(battlesets: list[tuple[CreatureFactory, Battle]]) -> None:
-    random_battlesets: list[tuple[CreatureFactory, Battle]] = []
-    for _ in range(3):
-        random_battlesets.append(random.choice(battlesets))
+def create_fighters(opponents: list[Opponent]) -> list[Fighter]:
+
+    fighters: list[Fighter] = []
+
+    for factory, strategy in opponents:
+        creature = factory.create_base()
+        fighters.append((creature, strategy))
+
+    return fighters
 
 
-def basic_battle(battlesets: list[tuple[CreatureFactory, Battle]]) -> None:
-    random_battlesets: list[tuple[CreatureFactory, Battle]] = []
-    for _ in range(2):
-        random_battlesets.append(random.choice(battlesets))
+def display_opponents(fighters: list[Fighter]) -> None:
+
+    descriptions: list[str] = []
+
+    for creature, strategy in fighters:
+        descriptions.append(f"({creature.name}+{strategy_name(strategy)})")
+
+    print(f"[ {', '.join(descriptions)} ]")
 
 
-def error_battle() -> None:
+def run_fight(
+    first: Fighter,
+    second: Fighter,
+) -> None:
 
-    flamefactory = FlameFactory()
-    healingfactory = HealingFactory()
+    first_creature, first_strategy = first
+    second_creature, second_strategy = second
 
-    defensive = Defensive()
-    aggressive = Aggressive()
+    print("\n* Battle *")
+    print(first_creature.describe())
+    print("vs.")
+    print(second_creature.describe())
+    print("\n now fight!\n")
 
-    error_battlesets: list[tuple[CreatureFactory, Battle]] = []
+    for action in first_strategy.act(first_creature):
+        print(action)
 
-    error_battlesets.append(tuple(flamefactory, aggressive))
-    error_battlesets.append(tuple(healingfactory, defensive))
+    for action in second_strategy.act(second_creature):
+        print(action)
+    print()
+
+
+def battle(opponents: list[Opponent]) -> None:
+
+    fighters = create_fighters(opponents)
+
+    display_opponents(fighters)
+
+    print("\n*** Tournament ***")
+    print(f"{len(fighters)} opponents involved")
+
+    try:
+        for first_index in range(len(fighters)):
+            for second_index in range(
+                first_index + 1,
+                len(fighters),
+            ):
+                run_fight(
+                    fighters[first_index],
+                    fighters[second_index],
+                )
+
+    except InvalidStrategyError as error:
+        print("Battle error, aborting tournament: " f"{error}\n")
 
 
 if __name__ == "__main__":
-    flamefactory = FlameFactory()
-    aquafactory = AquaFactory()
-    healingfactory = HealingFactory()
-    transformfactory = TransformFactory()
 
-    normal = Normal()
-    aggressive = Aggressive()
-    defensive = Defensive()
+    flame_factory = FlameFactory()
+    aqua_factory = AquaFactory()
+    healing_factory = HealingCreatureFactory()
+    transform_factory = TransformCreatureFactory()
 
-    battlesets: list[tuple[CreatureFactory, Battle]] = []
+    normal_strategy = Normal()
+    aggressive_strategy = Aggressive()
+    defensive_strategy = Defensive()
 
-    battlesets.append(tuple(flamefactory, normal))
-    battlesets.append(tuple(aquafactory, normal))
-    battlesets.append(tuple(healingfactory, defensive))
-    battlesets.append(tuple(transformfactory, aggressive))
+    basic_tournament: list[Opponent] = [
+        (flame_factory, normal_strategy),
+        (healing_factory, defensive_strategy),
+    ]
+
+    error_tournament: list[Opponent] = [
+        (flame_factory, aggressive_strategy),
+        (healing_factory, defensive_strategy),
+    ]
+
+    multiple_tournament: list[Opponent] = [
+        (aqua_factory, normal_strategy),
+        (healing_factory, defensive_strategy),
+        (transform_factory, aggressive_strategy),
+    ]
+
+    print("Tournament 0 (basic)")
+    battle(basic_tournament)
+
+    print("Tournament 1 (error)")
+    battle(error_tournament)
+
+    print("Tournament 2 (multiple)")
+    battle(multiple_tournament)

@@ -1,10 +1,9 @@
-from .factory import CreatureFactory, FlameFactory, AquaFactory
+from .factory import HealingCreatureFactory, TransformCreatureFactory
 from .capability import HealCapability, TransformCapability
 
 __all__ = [
-    "CreatureFactory",
-    "FlameFactory",
-    "AquaFactory",
+    "HealingCreatureFactory",
+    "TransformCreatureFactory",
     "HealCapability",
     "TransformCapability",
 ]
